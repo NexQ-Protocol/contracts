@@ -257,9 +257,8 @@ Environment the script reads: `PRIVATE_KEY` or `DEPLOYER_PRIVATE_KEY`, and optio
 - The public testnet RPC does not yet serve precompiles `0x71` and `0x72`. Account deployment and the other contracts do not need them. Signature validation does.
 - A bundler has to accept a user operation whose signature is 3.7 KB for ML-DSA-44 or 7.9 KB for SLH-DSA-SHA2-128s. Fitting that into a bundler’s size limit is separate work.
 - The relayer chooses `source`, `backend`, and both hashes. Contracts downstream of `QProof` see that record.
-- Rotation gates and registers of 9 to 11 qubits are hashed here and simulated in [`program/solana-qsim`](../program).
 - The browser signer, the relayer that talks to a QPU, and the ID site are outside this directory.
-- No audit. No mainnet deploy.
+
 
 ## Layout
 
