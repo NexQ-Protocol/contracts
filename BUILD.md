@@ -1,6 +1,6 @@
 # Build the BSC contracts
 
-The Solidity sources replace the Solana programs as the thing that can be deployed. They are not on BSC yet. A local Anvil run is not a testnet address. Do not paste those addresses into `backend/src/programs.js` or `backend/ca.txt`.
+The Solidity sources are deployed on BNB Smart Chain testnet. Addresses, and what each contract does, are in [README.md](README.md) and [deployments/bsc-testnet.json](deployments/bsc-testnet.json). A local Anvil run is a different set of addresses. Do not paste Anvil addresses into `backend/src/programs.js` or `backend/ca.txt`.
 
 `program/` stays the Rust reference for the rotation gates and for registers above 8 qubits.
 
@@ -76,17 +76,19 @@ forge script script/Deploy.s.sol --tc Deploy --rpc-url http://127.0.0.1:8545 --b
 
 The Anvil key above is the public default account. It is not a BSC key.
 
-## Step 6. BSC testnet, when the precompiles are on a public RPC
+## Step 6. BSC testnet
 
-Public testnet support is aimed at about January 2027. No mainnet date is set. Until a BSC testnet node actually runs precompiles `0x71` and `0x72`, a deployed account cannot validate a real ML-DSA signature there.
+The current addresses are already in `deployments/bsc-testnet.json`. The steps below are how that broadcast was made, and how to deploy again. A new broadcast produces new addresses.
+
+Public testnet support for precompiles `0x71` and `0x72` is aimed at about January 2027. No mainnet date is set. Until a BSC testnet node actually runs those precompiles, a deployed account cannot validate a real ML-DSA signature there. The rest of the set does not call them.
 
 1. Get testnet BNB from the [faucet](https://www.bnbchain.org/en/testnet-faucet).
-2. Choose an EntryPoint v0.8 that the bundler already recognizes. Pass it as `ENTRY_POINT`. The script does not deploy an EntryPoint on chain id 97.
+2. The script uses the canonical EntryPoint v0.7 (`0x0000000071727De22E5E9d8BAf0edAc6f37da032`) and its sender creator unless `ENTRY_POINT` and `SENDER_CREATOR` are set. It does not deploy an EntryPoint on chain id 97.
 3. Broadcast:
 
 ```bash
 export PRIVATE_KEY=0x...          # a funded testnet key, never commit it
-export ENTRY_POINT=0x...          # EntryPoint v0.8
+export ENTRY_POINT=0x...          # optional; defaults to EntryPoint v0.7
 export AUTHORITY=0x...            # may be omitted; defaults to the deployer
 export RELAYER=0x...
 export MIN_STAKE=1000000          # 1 NEXQ, 6 decimals
